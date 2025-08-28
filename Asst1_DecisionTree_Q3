@@ -1,0 +1,35 @@
+# Automotive Efficiency using Decision Tree
+
+## a) Usage of Custom Decision Tree
+
+We applied our **custom-built decision tree (from `tree.base`)** on the **UCI Auto MPG dataset**, where the target variable is `mpg` (miles per gallon) and the input features include cylinders, displacement, horsepower, weight, acceleration, model year, and origin.
+
+**Data preprocessing steps:**
+- Dropped the column `car name` (non-numeric).
+- Handled missing values in `horsepower` by converting invalid entries to NaN and dropping them.
+- Split the data into 70% training and 30% testing.
+
+The custom decision tree was trained with `criterion="mse"` (mean squared error) and `max_depth=5`.
+
+### Results (Custom Tree)
+- **RMSE:** *8.36*
+- **MAE:** *6.98*
+
+---
+
+## b) Comparison with Scikit-learn Decision Tree
+
+We compared our implementation against `sklearn.tree.DecisionTreeRegressor` using the same settings (`criterion="squared_error"`, `max_depth=5`, and same train-test split).
+
+### Results (Scikit-learn Tree)
+- **RMSE:** *6.84*
+- **MAE:** *5.29*
+
+---
+
+## Observations
+
+- The scikit-learn decision tree achieves lower RMSE and MAE compared to the custom implementation, indicating better predictive performance.
+- The difference in performance may be due to optimizations and additional features in scikit-learn's implementation, such as better handling of splits, pruning, or tie-breaking.
+- Both models follow the same data preprocessing and splitting, ensuring a fair comparison.
+- The custom tree still provides reasonable results and demonstrates the ability to fit regression tasks, but may benefit from further optimization or debugging.
